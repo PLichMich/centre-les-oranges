@@ -6,7 +6,7 @@ const {
   nom = "Praticien", 
   specialite = "Spécialité", 
   telephone = "", 
-  email = "", // Nouvel argument ajouté pour l'e-mail
+  contactEmail = false, // Le booléen pour savoir si on affiche le bouton "Envoyer un message"
   image, 
   lien = "/annuaire", 
   altSEO, 
@@ -16,14 +16,18 @@ const {
   lienPratique, 
   texteLienPratique 
 } = Astro.props;
+
+// On extrait l'identifiant (slug) à partir du lien pour l'injecter dans la page de contact
+// Ex: "/equipe/michael-plichart" devient "michael-plichart"
+const destSlug = lien ? lien.replace('/equipe/', '').replace(/\//g, '') : '';
 ---
 
 <Layout title={`${nom} | ${specialite} à Binche`} description={`${specialite} au Centre Thérapeutique Les Oranges à Péronnes-lez-Binche.`}>
-  <main class="pt-24 pb-16 bg-gray-50 min-h-screen">
+  <main class="pt-24 pb-16 bg-stone-200 min-h-screen">
     <div class="container mx-auto px-4 max-w-4xl">
       
       <!-- En-tête du profil -->
-      <div class="bg-white rounded-2xl shadow-sm p-8 mb-8 border border-gray-100 flex flex-col md:flex-row gap-8 items-center md:items-start relative overflow-hidden">
+      <div class="bg-white rounded-2xl shadow-md p-8 mb-8 border border-gray-100 flex flex-col md:flex-row gap-8 items-center md:items-start relative overflow-hidden">
         
         <!-- Ruban "Ancien Collaborateur" si inactif -->
         {!actif && (
@@ -44,7 +48,7 @@ const {
         
         <div class="text-center md:text-left flex-1">
           <div class="flex flex-col md:flex-row md:items-center gap-3 mb-2">
-            <h1 class={`text-3xl font-bold font-heading ${actif ? 'text-gray-800' : 'text-gray-500 line-through decoration-gray-300'}`}>
+            <h1 class={`text-3xl font-bold font-heading ${actif ? 'text-brand-purple' : 'text-gray-500 line-through decoration-gray-300'}`}>
               {nom}
             </h1>
             
@@ -57,7 +61,7 @@ const {
               </span>
             )}
           </div>
-          <h2 class={`text-xl font-medium mb-4 ${actif ? 'text-orange-500' : 'text-gray-400'}`}>{specialite}</h2>
+          <h2 class={`text-xl font-medium mb-4 ${actif ? 'text-brand-magenta' : 'text-gray-400'}`}>{specialite}</h2>
         </div>
       </div>
 
@@ -92,7 +96,7 @@ const {
         <!-- Colonne de droite : Carte de contact directe (Option A) -->
         <div class="md:col-span-1">
           {actif && (
-            <div class="bg-amber-50/70 border-2 border-amber-200/80 rounded-2xl p-6 shadow-sm sticky top-24">
+            <div class="bg-amber-50/70 border-2 border-amber-200/80 rounded-2xl p-6 shadow-md sticky top-24">
               <h3 class="text-lg font-bold text-amber-950 mb-4 flex items-center gap-2">
                 <span>📅</span> Prendre rendez-vous
               </h3>
@@ -102,6 +106,7 @@ const {
               </p>
               
               <div class="space-y-3">
+                <!-- LE TÉLÉPHONE -->
                 {telephone && telephone.trim() !== "" && (
                   <a 
                     href={`tel:${telephone.replace(/\D/g,'')}`} 
@@ -114,19 +119,21 @@ const {
                   </a>
                 )}
 
-                {email && email.trim() !== "" && (
+                <!-- L'E-MAIL (Routé vers le formulaire sécurisé) -->
+                {contactEmail && (
                   <a 
-                    href={`mailto:${email}`} 
+                    href={`/contact?dest=${destSlug}`} 
                     class="w-full flex items-center justify-center gap-2 px-4 py-2.5 bg-white hover:bg-stone-50 text-stone-800 border border-stone-300 text-xs font-semibold rounded-xl transition-colors"
                   >
                     <svg class="w-4 h-4 text-stone-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
                     </svg>
-                    <span>Envoyer un e-mail</span>
+                    <span>Envoyer un message</span>
                   </a>
                 )}
 
-                {(!telephone || telephone.trim() === "") && (!email || email.trim() === "") && (
+                <!-- BOUTON DE SECOURS (Si aucun contact direct n'est autorisé) -->
+                {(!telephone || telephone.trim() === "") && !contactEmail && (
                   <a 
                     href="/annuaire" 
                     class="w-full flex items-center justify-center gap-2 px-4 py-3 bg-stone-900 hover:bg-stone-800 text-white text-sm font-semibold rounded-xl transition-colors shadow-sm"
