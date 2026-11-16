@@ -42,25 +42,38 @@ praticiensActifs.forEach(p => {
 
 <Layout title="Accueil | Centre Thérapeutique Les Oranges" description="Centre de santé pluridisciplinaire à Péronnes-lez-Binche : Psychologie, Paramédical et Bien-être.">
   
-  <!-- SECTION HERO (Bannière avec image de fond) -->
-  <section id="hero" class="relative bg-stone-900 flex items-center justify-center text-center px-4" style="min-height: 70vh;">
-    <div class="absolute inset-0 z-0">
-      <img src="/img/medical-slide.jpg" alt="Accueil du Centre" class="w-full h-full object-cover opacity-40" />
+<!-- SECTION HERO (Bannière lumineuse) -->
+  <section id="hero" class="relative bg-stone-50 flex items-center justify-center text-center px-4" style="min-height: 70vh;">
+    
+    <!-- Image de fond : Opacité réduite à 15% pour un effet lumineux et doux -->
+    <div class="absolute inset-0 z-0 overflow-hidden">
+      <img src="/img/medical-slide.jpg" alt="Accueil du Centre" class="w-full h-full object-cover opacity-15" />
     </div>
     
     <div class="relative z-10 max-w-3xl mx-auto py-20">
-      <span class="inline-block py-1 px-3 rounded-full bg-[#00AEEF]/20 text-[#00AEEF] border border-[#00AEEF]/30 text-sm font-bold tracking-wider mb-4 uppercase">
-        Nouveau
+      
+      <!-- Petit badge au-dessus du titre (en Vert Feuille) -->
+      <span class="inline-block py-1 px-4 rounded-full bg-[#8CC63F]/10 text-[#8CC63F] border border-[#8CC63F]/20 text-sm font-bold tracking-wider mb-6 uppercase shadow-sm">
+        Centre de santé pluridisciplinaire
       </span>
-      <h1 class="text-4xl md:text-6xl font-bold font-['Lora',serif] text-white mb-6 leading-tight">
-        Agenda en ligne
+      
+      <!-- Titre principal foncé avec le Cyan en accent -->
+      <h1 class="text-4xl md:text-6xl font-bold font-['Lora',serif] text-stone-900 mb-6 leading-tight">
+        Prenez soin de vous, <br class="hidden md:block" />
+        <span class="text-[#00AEEF]">à votre rythme.</span>
       </h1>
-      <p class="text-lg md:text-xl text-stone-200 mb-10 leading-relaxed">
-        La prise de rendez-vous pour nos patients peut désormais se faire via notre annuaire interactif. Pour les urgences, veuillez contacter directement votre praticien.
+      
+      <!-- Texte adapté à l'autonomie des praticiens -->
+      <p class="text-lg md:text-xl text-stone-600 mb-10 leading-relaxed font-medium">
+        Psychologie, paramédical et bien-être à Péronnes-lez-Binche. 
+        Découvrez notre équipe de spécialistes : chaque praticien vous accueille et gère ses consultations de manière indépendante.
       </p>
+      
+      <!-- Bouton d'action (Orange vif) redirigeant vers l'annuaire -->
       <a href="/annuaire" class="inline-flex items-center justify-center px-8 py-4 text-base font-bold uppercase tracking-wider text-white bg-[#F37021] hover:bg-[#d9611b] rounded-full shadow-lg transition-transform hover:scale-105">
-        Prendre rendez-vous
+        Trouver mon praticien
       </a>
+      
     </div>
   </section>
 
