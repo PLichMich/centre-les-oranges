@@ -2,6 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 import { Image } from 'astro:assets';
 import { equipeData } from '../data/equipe';
+import heroImage from '../assets/equipe/hero-oranges.webp';
 
 // 1. Récupération et filtrage des praticiens actifs
 const praticiensActifs = Object.values(equipeData).filter(p => p.actif);
@@ -42,34 +43,40 @@ praticiensActifs.forEach(p => {
 
 <Layout title="Accueil | Centre Thérapeutique Les Oranges" description="Centre de santé pluridisciplinaire à Péronnes-lez-Binche : Psychologie, Paramédical et Bien-être.">
   
-<!-- SECTION HERO (Bannière lumineuse) -->
-  <section id="hero" class="relative bg-stone-50 flex items-center justify-center text-center px-4" style="min-height: 70vh;">
+<!-- SECTION HERO (Bannière avec texte renforcé) -->
+  <section id="hero" class="relative flex items-center justify-center text-center px-4" style="min-height: 70vh;">
     
-    <!-- Image de fond : Opacité réduite à 15% pour un effet lumineux et doux -->
+    <!-- Image de fond optimisée par Astro -->
     <div class="absolute inset-0 z-0 overflow-hidden">
-      <img src="/img/medical-slide.jpg" alt="Accueil du Centre" class="w-full h-full object-cover opacity-15" />
+      <Image 
+        src={heroImage} 
+        alt="Accueil du Centre Thérapeutique Les Oranges" 
+        class="w-full h-full object-cover" 
+      />
+      <!-- Le voile blanc passé à 60% d'opacité -->
+      <div class="absolute inset-0 bg-white/60"></div>
     </div>
     
     <div class="relative z-10 max-w-3xl mx-auto py-20">
       
-      <!-- Petit badge au-dessus du titre (en Vert Feuille) -->
-      <span class="inline-block py-1 px-4 rounded-full bg-[#8CC63F]/10 text-[#8CC63F] border border-[#8CC63F]/20 text-sm font-bold tracking-wider mb-6 uppercase shadow-sm">
+      <!-- Petit badge au-dessus du titre -->
+      <span class="inline-block py-1 px-4 rounded-full bg-[#8CC63F]/20 text-[#8CC63F] border border-[#8CC63F]/30 text-sm font-bold tracking-wider mb-6 uppercase shadow-sm">
         Centre de santé pluridisciplinaire
       </span>
       
-      <!-- Titre principal foncé avec le Cyan en accent -->
-      <h1 class="text-4xl md:text-6xl font-bold font-['Lora',serif] text-stone-900 mb-6 leading-tight">
+      <!-- Titre principal avec un drop-shadow pour le faire ressortir -->
+      <h1 class="text-4xl md:text-6xl font-bold font-['Lora',serif] text-stone-900 mb-6 leading-tight drop-shadow-md">
         Prenez soin de vous, <br class="hidden md:block" />
         <span class="text-[#00AEEF]">à votre rythme.</span>
       </h1>
       
-      <!-- Texte adapté à l'autonomie des praticiens -->
-      <p class="text-lg md:text-xl text-stone-600 mb-10 leading-relaxed font-medium">
+      <!-- Texte de présentation : plus foncé (stone-900) et plus épais (semibold) -->
+      <p class="text-lg md:text-xl text-stone-900 mb-10 leading-relaxed font-semibold drop-shadow-sm">
         Psychologie, paramédical et bien-être à Péronnes-lez-Binche. 
         Découvrez notre équipe de spécialistes : chaque praticien vous accueille et gère ses consultations de manière indépendante.
       </p>
       
-      <!-- Bouton d'action (Orange vif) redirigeant vers l'annuaire -->
+      <!-- Bouton d'action -->
       <a href="/annuaire" class="inline-flex items-center justify-center px-8 py-4 text-base font-bold uppercase tracking-wider text-white bg-[#F37021] hover:bg-[#d9611b] rounded-full shadow-lg transition-transform hover:scale-105">
         Trouver mon praticien
       </a>
