@@ -16,8 +16,12 @@ const {
   conventionne = false, 
   lienPratique, 
   texteLienPratique,
+  lienAgenda = "",
   tags = []
 } = Astro.props;
+
+const hasAgenda = Boolean(lienAgenda && lienAgenda.trim() !== "");
+const hasTelephone = Boolean(telephone && telephone.trim() !== "");
 
 // On récupère la clé exacte dans equipeData (gère les cas où l'URL diffère de la clé, ex: lydie-junon)
 const matchedEntry = Object.entries(equipeData).find(
@@ -121,44 +125,64 @@ const destSlug = matchedEntry
               </p>
               
               <div class="space-y-3">
-                <!-- LE TÉLÉPHONE -->
-                {telephone && telephone.trim() !== "" && (
+                <!-- AGENDA EN LIGNE (Action primaire si présent) -->
+                {hasAgenda && (
                   <a 
-                    href={`tel:${telephone.replace(/\D/g,'')}`} 
-                    class="w-full flex items-center justify-center gap-2 px-4 py-3 bg-stone-900 hover:bg-stone-800 text-white text-sm font-semibold rounded-xl transition-colors shadow-sm"
+                    href={lienAgenda} 
+                    target="_blank" 
+                    rel="noopener noreferrer"
+                    class="w-full flex items-center justify-center gap-2 px-4 py-3 bg-[#F37021] hover:bg-orange-600 text-white text-sm font-semibold rounded-xl transition-colors shadow-md"
                   >
-                    <svg class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path>
+                    <svg class="w-4 h-4 text-white shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
                     </svg>
-                    <span>{telephone}</span>
+                    <span>Prendre RDV en ligne</span>
                   </a>
                 )}
 
-                <!-- L'E-MAIL (Routé vers le formulaire sécurisé) -->
+                <!-- L'E-MAIL (Action primaire par défaut, secondaire si agenda en ligne présent) -->
                 {contactEmail && (
                   <a 
                     href={`/contact?dest=${destSlug}`} 
-                    class="w-full flex items-center justify-center gap-2 px-4 py-2.5 bg-white hover:bg-stone-50 text-stone-800 border border-stone-300 text-xs font-semibold rounded-xl transition-colors"
+                    class={hasAgenda
+                      ? "w-full flex items-center justify-center gap-2 px-4 py-2.5 bg-white hover:bg-stone-50 text-stone-700 border border-stone-300 text-xs font-semibold rounded-xl transition-colors shadow-sm"
+                      : "w-full flex items-center justify-center gap-2 px-4 py-3 bg-[#F37021] hover:bg-orange-600 text-white text-sm font-semibold rounded-xl transition-colors shadow-md"
+                    }
                   >
-                    <svg class="w-4 h-4 text-stone-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <svg class={hasAgenda ? "w-4 h-4 text-stone-500 shrink-0" : "w-4 h-4 text-white shrink-0"} fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
                     </svg>
                     <span>Envoyer un message</span>
                   </a>
                 )}
 
+                <!-- LE TÉLÉPHONE (Action secondaire / Message vocal) -->
+                {hasTelephone && (
+                  <a 
+                    href={`tel:${telephone.replace(/\D/g,'')}`} 
+                    class="w-full flex items-center justify-center gap-2 px-4 py-2.5 bg-white hover:bg-stone-50 text-stone-700 border border-stone-300 text-xs font-semibold rounded-xl transition-colors shadow-sm"
+                  >
+                    <svg class="w-4 h-4 text-stone-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                      <circle cx="6" cy="12" r="3.5" stroke-width="2"></circle>
+                      <circle cx="18" cy="12" r="3.5" stroke-width="2"></circle>
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 15.5h12"></path>
+                    </svg>
+                    <span>Message vocal : {telephone}</span>
+                  </a>
+                )}
+
                 <!-- BOUTON DE SECOURS (Si aucun contact direct n'est autorisé) -->
-                {(!telephone || telephone.trim() === "") && !contactEmail && (
+                {!hasAgenda && !hasTelephone && !contactEmail && (
                   <a 
                     href="/annuaire" 
-                    class="w-full flex items-center justify-center gap-2 px-4 py-3 bg-stone-900 hover:bg-stone-800 text-white text-sm font-semibold rounded-xl transition-colors shadow-sm"
+                    class="w-full flex items-center justify-center gap-2 px-4 py-3 bg-[#F37021] hover:bg-orange-600 text-white text-sm font-semibold rounded-xl transition-colors shadow-md"
                   >
                     Aller vers l'annuaire
                   </a>
                 )}
               </div>
 
-              {telephone && telephone.trim() !== "" && (
+              {hasTelephone && (
                 <p class="text-[11px] text-stone-500 italic text-center mt-4">
                   En consultation ? Laissez un message vocal avec vos coordonnées.
                 </p>

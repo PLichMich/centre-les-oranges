@@ -83,6 +83,18 @@ const praticiensClient = Object.entries(equipeData)
               </select>
             </div>
 
+            <div>
+              <label for="motif_consultation" class="block text-sm font-bold text-stone-700 mb-2">Quel est le motif principal de votre demande ?</label>
+              <select
+                id="motif_consultation"
+                name="motif_consultation"
+                disabled
+                class="w-full border border-solid border-stone-300 rounded-xl p-3 bg-stone-50 focus:bg-white focus:ring-2 focus:ring-amber-500 transition-colors disabled:bg-stone-100 disabled:text-stone-400 disabled:cursor-not-allowed"
+              >
+                <option value="">Sélectionnez d'abord un praticien...</option>
+              </select>
+            </div>
+
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <label for="prenom" class="block text-sm font-bold text-stone-700 mb-2">Prénom</label>
@@ -112,7 +124,7 @@ const praticiensClient = Object.entries(equipeData)
               <textarea id="message" name="message" rows="5" required class="w-full border border-solid border-stone-300 rounded-xl p-3 focus:ring-2 focus:ring-amber-500 resize-none bg-white"></textarea>
             </div>
 
-            <div class="pt-1">
+            <div class="pt-1 space-y-3">
               <label for="consentement_marketing" class="flex items-start gap-3 cursor-pointer text-xs text-stone-600 leading-relaxed">
                 <input
                   type="checkbox"
@@ -123,6 +135,19 @@ const praticiensClient = Object.entries(equipeData)
                 />
                 <span>
                   J'accepte que le Centre Les Oranges conserve mon adresse e-mail pour m'informer occasionnellement de ses nouveaux services et ateliers de groupe.
+                </span>
+              </label>
+
+              <label for="consentement_reorientation" class="flex items-start gap-3 cursor-pointer text-xs text-stone-600 leading-relaxed">
+                <input
+                  type="checkbox"
+                  id="consentement_reorientation"
+                  name="consentement_reorientation"
+                  value="Oui"
+                  class="mt-0.5 h-4 w-4 rounded border border-solid border-stone-300 text-amber-600 focus:ring-amber-500 shrink-0 cursor-pointer"
+                />
+                <span>
+                  Si ce praticien n'a plus de disponibilités, j'accepte que ma demande soit proposée à un autre spécialiste du Centre qualifié pour mon motif de consultation.
                 </span>
               </label>
             </div>
@@ -147,6 +172,7 @@ const praticiensClient = Object.entries(equipeData)
 <script is:inline define:vars={{ praticiensClient, googleScriptUrl }}>
   document.addEventListener('DOMContentLoaded', () => {
     const selectDest = document.getElementById('destinataire');
+    const selectMotif = document.getElementById('motif_consultation');
     const carteSecretariat = document.getElementById('carte-secretariat');
     const cartePraticien = document.getElementById('carte-praticien');
     const imgElement = document.getElementById('photo-praticien');
@@ -154,6 +180,52 @@ const praticiensClient = Object.entries(equipeData)
     const speElement = document.getElementById('spe-praticien');
     const tagsElement = document.getElementById('tags-praticien');
     const phraseIntro = document.getElementById('phrase-intro'); // La phrase d'introduction
+
+    function updateMotifConsultation(slug) {
+      if (!selectMotif) return;
+
+      selectMotif.innerHTML = '';
+
+      if (slug === 'secretariat') {
+        selectMotif.disabled = true;
+        selectMotif.required = false;
+        const defaultOption = document.createElement('option');
+        defaultOption.value = '';
+        defaultOption.textContent = "Sélectionnez d'abord un praticien...";
+        selectMotif.appendChild(defaultOption);
+        return;
+      }
+
+      const praticien = praticiensClient.find(p => p.slug === slug);
+      const tags = praticien && Array.isArray(praticien.tags) ? praticien.tags : [];
+
+      if (tags.length === 0) {
+        selectMotif.disabled = true;
+        selectMotif.required = false;
+        const defaultOption = document.createElement('option');
+        defaultOption.value = '';
+        defaultOption.textContent = "Sélectionnez d'abord un praticien...";
+        selectMotif.appendChild(defaultOption);
+        return;
+      }
+
+      selectMotif.disabled = false;
+      selectMotif.required = true;
+
+      const placeholderOption = document.createElement('option');
+      placeholderOption.value = '';
+      placeholderOption.textContent = 'Sélectionnez un motif...';
+      placeholderOption.disabled = true;
+      placeholderOption.selected = true;
+      selectMotif.appendChild(placeholderOption);
+
+      tags.forEach(tag => {
+        const option = document.createElement('option');
+        option.value = tag;
+        option.textContent = tag;
+        selectMotif.appendChild(option);
+      });
+    }
 
     function updateCarte(slug) {
       if (slug === 'secretariat') {
@@ -194,9 +266,11 @@ const praticiensClient = Object.entries(equipeData)
     }
     
     updateCarte(selectDest.value);
+    updateMotifConsultation(selectDest.value);
 
     selectDest.addEventListener('change', (e) => {
       updateCarte(e.target.value);
+      updateMotifConsultation(e.target.value);
     });
   });
 
@@ -226,9 +300,18 @@ const praticiensClient = Object.entries(equipeData)
 
     const formData = new FormData(form);
     const params = new URLSearchParams(formData);
+
+    const motifSelect = document.getElementById('motif_consultation');
+    const motifConsultation = motifSelect && !motifSelect.disabled ? motifSelect.value : '';
+    params.set('motif_consultation', motifConsultation);
+
     const consentementCheckbox = document.getElementById('consentement_marketing');
     const consentementMarketing = consentementCheckbox && consentementCheckbox.checked ? 'Oui' : 'Non';
     params.set('consentement_marketing', consentementMarketing);
+
+    const reorientationCheckbox = document.getElementById('consentement_reorientation');
+    const consentementReorientation = reorientationCheckbox && reorientationCheckbox.checked ? 'Oui' : 'Non';
+    params.set('consentement_reorientation', consentementReorientation);
 
     fetch(googleScriptUrl, {
       method: 'POST',
@@ -241,6 +324,10 @@ const praticiensClient = Object.entries(equipeData)
         statusDiv.className = "p-4 rounded-xl text-sm font-bold text-center mt-4 bg-emerald-50 text-emerald-700 block";
         btnSubmit.innerHTML = "Message envoyé ✓";
         form.reset();
+        const selectDest = document.getElementById('destinataire');
+        if (selectDest) {
+          selectDest.dispatchEvent(new Event('change'));
+        }
       } else {
         throw new Error(data.message || "Erreur de transmission");
       }

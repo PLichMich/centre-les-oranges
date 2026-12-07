@@ -41,6 +41,7 @@ export interface MembreEquipe {
   conventionne?: boolean;
   lienPratique?: string;
   texteLienPratique?: string;
+  lienAgenda?: string;
   tags: string[];
 }
 

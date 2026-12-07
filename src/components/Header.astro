@@ -1,5 +1,7 @@
 ---
 import { equipeData } from '../data/equipe';
+import { Image } from 'astro:assets';
+import logoCentre from '../assets/identite/logo-centre-therapeutique-les-oranges.png';
 
 // 1. Fonction pour raccourcir le nom (ex: "Michaël Plichart" -> "M. Plichart")
 function getShortName(fullName: string) {
@@ -217,9 +219,11 @@ const navData = [
   <!-- BARRE DE NAVIGATION PRINCIPALE -->
   <div class="max-w-7xl mx-auto px-4 sm:px-6 h-20 flex items-center justify-between">
     <a href="/" class="flex items-center gap-3 group">
-      <img 
-        src="/img/logo-cartoon.jpg" 
+      <Image 
+        src={logoCentre} 
         alt="Logo Centre Thérapeutique Les Oranges" 
+        width={96} 
+        height={96} 
         class="w-12 h-12 rounded-full object-cover border border-white/20 shadow-sm group-hover:scale-105 transition-transform duration-300 bg-white"
       />
       <div>
