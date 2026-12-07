@@ -116,7 +116,7 @@ const imageSrc = imageModule ? imageModule.default.src : undefined;
                 <h3 class="font-bold text-stone-900 mb-4">Prendre rendez-vous</h3>
                 {pro.statut !== 'absent' ? (
                   <div class="space-y-4">
-                    <a href="/prendre-rendez-vous" class="flex justify-center w-full py-3 px-4 bg-stone-900 hover:bg-amber-600 text-white text-sm font-bold rounded-xl transition-all duration-200 shadow-sm hover:shadow-md">
+                    <a href={pro.id ? `/contact?dest=${pro.id}` : '/contact'} class="flex justify-center w-full py-3 px-4 bg-stone-900 hover:bg-amber-600 text-white text-sm font-bold rounded-xl transition-all duration-200 shadow-sm hover:shadow-md">
                       RDV en ligne
                     </a>
                     <p class="text-xs text-stone-500 text-center leading-relaxed">

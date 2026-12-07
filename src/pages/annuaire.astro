@@ -16,7 +16,8 @@ const equipeArray = Object.entries(equipeData).map(([id, data]) => {
     id,
     ...data,
     categorie,
-    tags: data.telephone ? ['Sur rendez-vous'] : ['Contact via fiche'],
+    statutTags: data.telephone ? ['Sur rendez-vous'] : ['Contact via fiche'],
+    specialiteTags: data.tags || [],
     statut: id === 'pauline-horny' ? 'remplacante' : 'actif'
   };
 });
@@ -112,8 +113,13 @@ const equipeTriee = equipeArray.sort((a, b) => a.nom.localeCompare(b.nom));
                   </h3>
                   
                   <div class="flex flex-wrap gap-2 mt-3 relative z-10 sm:justify-start">
-                    {pro.tags.map((tag: string) => (
+                    {pro.statutTags.map((tag: string) => (
                       <span class={`inline-flex items-center px-2.5 py-0.5 rounded-md text-xs font-medium border ${tagBgClass} ${pro.statut === 'absent' && 'opacity-70'}`}>
+                        {tag}
+                      </span>
+                    ))}
+                    {pro.specialiteTags.map((tag: string) => (
+                      <span class={`inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-stone-100 text-stone-600 border border-stone-200/80 ${pro.statut === 'absent' && 'opacity-70'}`}>
                         {tag}
                       </span>
                     ))}
@@ -125,7 +131,7 @@ const equipeTriee = equipeArray.sort((a, b) => a.nom.localeCompare(b.nom));
               <div class="w-full sm:w-auto flex flex-col sm:items-end gap-2 border-t sm:border-t-0 sm:border-l border-slate-200 pt-4 sm:pt-0 sm:pl-6 mt-2 sm:mt-0 relative z-10 flex-shrink-0">
                 {pro.statut !== 'absent' ? (
                   <>
-                    <a href={pro.lien} class="w-full sm:w-40 text-center py-2.5 px-4 text-sm font-bold text-white bg-slate-900 hover:bg-orange-800 rounded-lg transition-colors relative z-20">
+                    <a href={`/contact?dest=${pro.id}`} class="w-full sm:w-40 text-center py-2.5 px-4 text-sm font-bold text-white bg-slate-900 hover:bg-orange-800 rounded-lg transition-colors relative z-20">
                       Prendre RDV
                     </a>
                     <a href={pro.lien} class="w-full sm:w-40 text-center py-2.5 px-4 text-sm font-medium text-slate-700 bg-white border border-slate-300 hover:bg-slate-50 rounded-lg transition-colors group-hover:bg-orange-50 group-hover:border-orange-300 group-hover:text-orange-800 relative z-20">

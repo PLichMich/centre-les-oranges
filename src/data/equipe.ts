@@ -32,6 +32,7 @@ export interface MembreEquipe {
   nom: string;
   specialite: string;
   telephone: string;
+  contactEmail?: boolean;
   image?: ImageMetadata;
   lien: string;
   altSEO?: string;
@@ -40,6 +41,7 @@ export interface MembreEquipe {
   conventionne?: boolean;
   lienPratique?: string;
   texteLienPratique?: string;
+  tags: string[];
 }
 
 export const equipeData: Record<string, MembreEquipe> = {
@@ -55,7 +57,8 @@ export const equipeData: Record<string, MembreEquipe> = {
     lienPratique: "/nos-services/psychologie/psychologie-cognitive-et-comportementale",
     texteLienPratique: "la psychologie cognitivo-comportementale",
     actif: true,
-    conventionne: true
+    conventionne: true,
+    tags: ["TCC", "Stress", "Burnout", "Anxiété"]
   },
   "celine-mahieu": {
     nom: "Céline Mahieu",
@@ -69,7 +72,8 @@ export const equipeData: Record<string, MembreEquipe> = {
     texteLienPratique: "la psychologie cognitivo-comportementale",
     facebook: "https://www.facebook.com/Céline-Mahieu-psychologue-clinicienne-103152374422927/",
     actif: true,
-    conventionne: false
+    conventionne: false,
+    tags: ["TCC", "Stress", "Burnout", "Anxiété"]
   },
   "aurelie-holvoet": {
     nom: "Aurélie Holvoet",
@@ -83,7 +87,8 @@ export const equipeData: Record<string, MembreEquipe> = {
     texteLienPratique: "la thérapie brève orientée solutions",
     facebook: "https://www.facebook.com/psychologue.therapie.breve.hypnose/",
     actif: true,
-    conventionne: true
+    conventionne: true,
+    tags: ["Thérapie Brève", "Hypnose", "Gestion des émotions", "Famille"]
   },
   "daniela-cisamolo": {
     nom: "Daniela Cisamolo",
@@ -97,7 +102,8 @@ export const equipeData: Record<string, MembreEquipe> = {
     texteLienPratique: "l'EMDR",
     facebook: "https://www.facebook.com/lamour.dans.tous.ses.debats",
     actif: true,
-    conventionne: true
+    conventionne: true,
+    tags: ["EMDR", "Sexologie", "Thérapie de Couple", "Coaching amoureux"]
   },
   "luana-bernunzo": {
     nom: "Luana Bernunzo",
@@ -111,7 +117,8 @@ export const equipeData: Record<string, MembreEquipe> = {
     texteLienPratique: "la psychologie",
     facebook: "https://www.facebook.com/profile.php?id=100075624230136",
     actif: true,
-    conventionne: true
+    conventionne: true,
+    tags: ["Enfants & Ados", "Jeunes adultes", "Émotions", "Confiance en soi"]
   },
   "eva-ludik": {
     nom: "Eva Ludik",
@@ -124,7 +131,8 @@ export const equipeData: Record<string, MembreEquipe> = {
     lienPratique: "/nos-services/psychologie/meditation-pleine-conscience",
     texteLienPratique: "la méditation de pleine conscience",
     actif: true,
-    conventionne: true
+    conventionne: true,
+    tags: ["Pleine Conscience", "Stress", "Haut Potentiel", "Douleurs chroniques"]
   },
   "giovanna-trunfio": {
     nom: "Giovanna Trunfio",
@@ -137,7 +145,8 @@ export const equipeData: Record<string, MembreEquipe> = {
     lienPratique: "/nos-services/psychologie",
     texteLienPratique: "la psychologie",
     actif: true,
-    conventionne: false
+    conventionne: false,
+    tags: ["Enfants & Ados", "Adultes", "Anxiété", "Traumatisme"]
   },
   "celine-vekeman": {
     nom: "Céline Vekeman",
@@ -150,7 +159,8 @@ export const equipeData: Record<string, MembreEquipe> = {
     lienPratique: "/nos-services/psychologie/neuropsychologie",
     texteLienPratique: "la neuropsychologie",
     actif: true,
-    conventionne: true
+    conventionne: true,
+    tags: ["Neuropsychologie", "Bilans QI / TDAH", "Troubles Dys", "Orthopédagogie"]
   },
   "valerie-desclez": {
     nom: "Valérie Desclez",
@@ -164,7 +174,8 @@ export const equipeData: Record<string, MembreEquipe> = {
     texteLienPratique: "la thérapie brève orientée solutions",
     facebook: "https://www.facebook.com/Projetdevieformationscoaching",
     actif: true,
-    conventionne: false
+    conventionne: false,
+    tags: ["Thérapie Brève", "Coaching", "Développement personnel"]
   },
   "gearlyne-nunez": {
     nom: "Gearlyne Nuñez",
@@ -177,7 +188,8 @@ export const equipeData: Record<string, MembreEquipe> = {
     lienPratique: "/nos-services/psychologie/neuropsychologie",
     texteLienPratique: "la neuropsychologie",
     actif: true,
-    conventionne: false
+    conventionne: false,
+    tags: ["Neuropsychologie", "TDAH / TSA / HPI", "Bilan QI", "Mémoire"]
   },
   "alessia-dal-bo": {
     nom: "Dr Alessia Dal Bo",
@@ -191,7 +203,8 @@ export const equipeData: Record<string, MembreEquipe> = {
     texteLienPratique: "l'hypnothérapie",
     facebook: "https://www.facebook.com/D%CA%80-D%E1%B4%80%CA%9F-B%E1%B4%8F-A%CA%9F%E1%B4%87ss%C9%AA%E1%B4%80-M%E1%B4%87%CC%81%E1%B4%85%E1%B4%87%E1%B4%84%C9%AA%C9%B4%E1%B4%87-I%C9%B4%E1%B4%9B%E1%B4%87%CC%81%C9%A2%CA%80%E1%B4%80%E1%B4%9B%C9%AA%E1%B4%A0%E1%B4%87-108516065081391",
     actif: true,
-    conventionne: false
+    conventionne: false,
+    tags: ["Hypnothérapie", "Médecine Intégrative", "Aromathérapie"]
   },
   "cynthia-viola": {
     nom: "Cynthia Viola",
@@ -204,7 +217,8 @@ export const equipeData: Record<string, MembreEquipe> = {
     lienPratique: "/nos-services",
     texteLienPratique: "le conseil conjugal et familial",
     actif: true,
-    conventionne: false
+    conventionne: false,
+    tags: ["Thérapie de Couple", "Famille", "Parentalité"]
   },
   "gwendoline-dhoop": {
     nom: "Gwendoline D'Hoop",
@@ -217,7 +231,8 @@ export const equipeData: Record<string, MembreEquipe> = {
     lienPratique: "/nos-services/mediation-familiale",
     texteLienPratique: "la médiation familiale",
     actif: true,
-    conventionne: false
+    conventionne: false,
+    tags: ["Médiation Familiale", "Médiation Sociale", "Résolution de conflits"]
   },
 
   // --- PÔLE BIEN-ÊTRE, NUTRITION & CORPS ---
@@ -233,7 +248,8 @@ export const equipeData: Record<string, MembreEquipe> = {
     texteLienPratique: "la sophrologie",
     facebook: "https://www.facebook.com/search/top/?q=cathy%20malosto",
     actif: true,
-    conventionne: false
+    conventionne: false,
+    tags: ["Sophrologie", "Massothérapie", "Stress & Émotions"]
   },
   "clementine-delbruyere": {
     nom: "Clémentine Delbruyère",
@@ -247,7 +263,8 @@ export const equipeData: Record<string, MembreEquipe> = {
     texteLienPratique: "la diététique",
     facebook: "https://www.facebook.com/profile.php?id=61553616805659&locale=fr_FR",
     actif: true,
-    conventionne: false
+    conventionne: false,
+    tags: ["Nutrition", "Diététique", "Équilibre alimentaire"]
   },
   "anne-mengeot": {
     nom: "Anne Mengeot",
@@ -260,7 +277,8 @@ export const equipeData: Record<string, MembreEquipe> = {
     lienPratique: "/nos-services/naturopathie",
     texteLienPratique: "la naturopathie",
     actif: true,
-    conventionne: false
+    conventionne: false,
+    tags: ["Naturopathie", "Hygiène de vie", "Santé globale"]
   },
 
   // --- PÔLE PARAMÉDICAL ---
@@ -276,7 +294,8 @@ export const equipeData: Record<string, MembreEquipe> = {
     texteLienPratique: "la podologie",
     facebook: "https://www.facebook.com/pages/category/Health-Beauty/Pédicure-Podologue-Gomrée-Adeline-114336296697134/",
     actif: true,
-    conventionne: false
+    conventionne: false,
+    tags: ["Podologie", "Semelles", "Bilan biomécanique"]
   },
   "pauline-horny": {
     nom: "Pauline Horny",
@@ -289,7 +308,8 @@ export const equipeData: Record<string, MembreEquipe> = {
     lienPratique: "/nos-services/podologie",
     texteLienPratique: "la podologie",
     actif: true,
-    conventionne: false
+    conventionne: false,
+    tags: ["Podologie", "Soins des pieds", "Semelles"]
   },
   "aurelie-smeets": {
     nom: "Aurélie Smeets",
@@ -303,7 +323,8 @@ export const equipeData: Record<string, MembreEquipe> = {
     texteLienPratique: "la pédicure médicale",
     facebook: "https://www.facebook.com/profile.php?id=100093959983345&locale=fr_FR",
     actif: true,
-    conventionne: false
+    conventionne: false,
+    tags: ["Pédicure Médicale", "Soins des pieds"]
   },
   "mathieu-gregoire": {
     nom: "Mathieu Grégoire",
@@ -316,7 +337,8 @@ export const equipeData: Record<string, MembreEquipe> = {
     lienPratique: "/nos-services/osteopathie",
     texteLienPratique: "l'ostéopathie",
     actif: true,
-    conventionne: false
+    conventionne: false,
+    tags: ["Ostéopathie", "Dos & Articulations", "Sportifs & Nourrissons"]
   },
   "elise-vandevoorde": {
     nom: "Elise Vandevoorde",
@@ -329,7 +351,8 @@ export const equipeData: Record<string, MembreEquipe> = {
     lienPratique: "/nos-services/psychomotricite",
     texteLienPratique: "la psychomotricité",
     actif: true,
-    conventionne: false
+    conventionne: false,
+    tags: ["Psychomotricité", "Enfants & Adultes", "Développement moteur"]
   },
   "lydie-junon": {
     nom: "Lydie Jugnon",
@@ -342,7 +365,8 @@ export const equipeData: Record<string, MembreEquipe> = {
     lienPratique: "/nos-services/ergotherapie",
     texteLienPratique: "l'ergothérapie",
     actif: true,
-    conventionne: false
+    conventionne: false,
+    tags: ["Ergothérapie", "Troubles Dys", "Autonomie & Seniors"]
   },
 
   // --- ANIMATEURS ATELIERS ---
@@ -357,7 +381,8 @@ export const equipeData: Record<string, MembreEquipe> = {
     lienPratique: "/nos-services/ateliers/pilates",
     texteLienPratique: "nos ateliers",
     actif: true,
-    conventionne: false
+    conventionne: false,
+    tags: ["Pilates", "Posture", "Atelier collectif"]
   },
   "jean-claude-degreef": {
     nom: "Jean-Claude De Greef",
@@ -370,7 +395,8 @@ export const equipeData: Record<string, MembreEquipe> = {
     lienPratique: "/nos-services/ateliers/ateliers-formations-a-venir",
     texteLienPratique: "nos ateliers",
     actif: true,
-    conventionne: false
+    conventionne: false,
+    tags: ["Tai Chi", "Qi Gong", "Atelier collectif"]
   },
   "fanny-mesdaght": {
     nom: "Fanny",
@@ -383,6 +409,7 @@ export const equipeData: Record<string, MembreEquipe> = {
     lienPratique: "/nos-services/ateliers/yoga",
     texteLienPratique: "nos ateliers",
     actif: true,
-    conventionne: false
+    conventionne: false,
+    tags: ["Yoga sur chaise", "Mobilité douce", "Atelier collectif"]
   }
 };

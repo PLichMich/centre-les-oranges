@@ -1,6 +1,7 @@
 ---
 import Layout from './Layout.astro';
 import { Image } from 'astro:assets';
+import { equipeData } from '../data/equipe';
 
 const { 
   nom = "Praticien", 
@@ -14,12 +15,17 @@ const {
   actif = true, 
   conventionne = false, 
   lienPratique, 
-  texteLienPratique 
+  texteLienPratique,
+  tags = []
 } = Astro.props;
 
-// On extrait l'identifiant (slug) à partir du lien pour l'injecter dans la page de contact
-// Ex: "/equipe/michael-plichart" devient "michael-plichart"
-const destSlug = lien ? lien.replace('/equipe/', '').replace(/\//g, '') : '';
+// On récupère la clé exacte dans equipeData (gère les cas où l'URL diffère de la clé, ex: lydie-junon)
+const matchedEntry = Object.entries(equipeData).find(
+  ([_, data]) => data.lien === lien || data.nom === nom
+);
+const destSlug = matchedEntry
+  ? matchedEntry[0]
+  : (lien ? lien.replace('/equipe/', '').replace(/\//g, '') : '');
 ---
 
 <Layout title={`${nom} | ${specialite} à Binche`} description={`${specialite} au Centre Thérapeutique Les Oranges à Péronnes-lez-Binche.`}>
@@ -62,6 +68,15 @@ const destSlug = lien ? lien.replace('/equipe/', '').replace(/\//g, '') : '';
             )}
           </div>
           <h2 class={`text-xl font-medium mb-4 ${actif ? 'text-brand-magenta' : 'text-gray-400'}`}>{specialite}</h2>
+          {tags && tags.length > 0 && (
+            <div class="flex flex-wrap justify-center md:justify-start gap-1.5">
+              {tags.map((tag: string) => (
+                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-stone-100 text-stone-600 border border-stone-200/80">
+                  {tag}
+                </span>
+              ))}
+            </div>
+          )}
         </div>
       </div>
 

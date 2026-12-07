@@ -196,11 +196,11 @@ const navData = [
 ---
 <div id="menu-backdrop" class="fixed inset-0 bg-stone-900/60 backdrop-blur-sm z-30 opacity-0 pointer-events-none transition-opacity duration-300"></div>
 
-<!-- L'option 1 : Fond beige très clair (bg-stone-50) au lieu de blanc -->
-<header class="sticky top-0 z-40 bg-[#F37021] border-b border-stone-200 shadow-md">
+<!-- HEADER : Fond Violet de la marque -->
+<header class="sticky top-0 z-40 bg-brand-purple border-b border-brand-purple shadow-md">
   
-  <!-- TOP BAR : Fond Violet de ta marque -->
-  <div class="bg-brand-purple text-white text-xs py-2 px-4 border-b border-stone-200/20">
+  <!-- TOP BAR : Fond Orange -->
+  <div class="bg-[#F37021] text-white text-xs py-2 px-4 border-b border-white/10">
     <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
       <div class="flex items-center gap-4 flex-wrap">
         <span class="flex items-center gap-1.5 text-white">
@@ -220,23 +220,24 @@ const navData = [
       <img 
         src="/img/logo-cartoon.jpg" 
         alt="Logo Centre Thérapeutique Les Oranges" 
-        class="w-12 h-12 rounded-full object-cover border border-stone-200 shadow-sm group-hover:scale-105 transition-transform duration-300 bg-white"
+        class="w-12 h-12 rounded-full object-cover border border-white/20 shadow-sm group-hover:scale-105 transition-transform duration-300 bg-white"
       />
       <div>
-        <span class="font-['Lora',serif] text-xl font-bold tracking-tight text-stone-800 block leading-tight">Les Oranges</span>
-        <span class="text-[11px] uppercase tracking-wider font-semibold text-brand-orange block mt-0.5">Centre Thérapeutique</span>
+        <!-- Textes passés en blanc pour contraster sur le fond violet -->
+        <span class="font-['Lora',serif] text-xl font-bold tracking-tight text-white block leading-tight">Les Oranges</span>
+        <span class="text-[11px] uppercase tracking-wider font-semibold text-[#F37021] block mt-0.5">Centre Thérapeutique</span>
       </div>
     </a>
 
     <nav class="hidden lg:flex items-center gap-1">
       {navData.map(item => {
         if (item.type === "link") {
-          return <a href={item.link} class="px-3.5 py-2 text-sm font-medium text-stone-800 hover:text-brand-orange rounded-lg transition-colors">{item.label}</a>
+          return <a href={item.link} class="px-3.5 py-2 text-sm font-medium text-white hover:text-amber-200 rounded-lg transition-colors">{item.label}</a>
         } else {
           return (
-            <button type="button" class="nav-tab-btn flex items-center gap-1.5 px-3.5 py-2 text-sm font-medium text-stone-800 hover:text-brand-orange rounded-lg transition-colors" data-target={item.id}>
+            <button type="button" class="nav-tab-btn flex items-center gap-1.5 px-3.5 py-2 text-sm font-medium text-white hover:text-amber-200 rounded-lg transition-colors" data-target={item.id}>
               <span>{item.label}</span>
-              <svg class="chevron-icon w-3.5 h-3.5 text-stone-500 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+              <svg class="chevron-icon w-3.5 h-3.5 text-white/70 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
             </button>
           )
         }
@@ -244,16 +245,18 @@ const navData = [
     </nav>
 
     <div class="hidden sm:flex items-center gap-3">
-      <a href="/annuaire" class="inline-flex items-center px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-white bg-brand-orange hover:bg-orange-700 rounded-full shadow-sm transition-all">Prendre RDV</a>
+      <!-- Le bouton Prendre RDV reste en orange pour le Call-to-Action -->
+      <a href="/annuaire" class="inline-flex items-center px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-white bg-[#F37021] hover:bg-orange-600 rounded-full shadow-sm transition-all">Prendre RDV</a>
     </div>
 
-    <button id="mobile-toggle" type="button" class="lg:hidden p-2 rounded-lg text-stone-800 hover:bg-stone-200" aria-label="Menu mobile">
+    <!-- Icône burger passée en blanc -->
+    <button id="mobile-toggle" type="button" class="lg:hidden p-2 rounded-lg text-white hover:bg-white/10" aria-label="Menu mobile">
       <svg id="burger-icon" class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
       <svg id="close-icon" class="hidden w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
     </button>
   </div>
 
-  <!-- MEGA-MENUS DESKTOP -->
+  <!-- MEGA-MENUS DESKTOP (Reste en blanc/beige clair pour la lisibilité) -->
   <div id="mega-menu-container" class="hidden border-t-4 border-amber-500 bg-stone-50 shadow-2xl transition-all duration-300 absolute w-full">
     
     {navData.map(menuItem => {
@@ -436,7 +439,7 @@ const navData = [
         backdrop.classList.remove('opacity-100', 'pointer-events-auto');
       }
       tabBtns.forEach(btn => {
-        btn.classList.remove('text-brand-orange');
+        btn.classList.remove('text-amber-200'); // Mise à jour pour le violet
         const icon = btn.querySelector('.chevron-icon');
         if(icon) icon.classList.remove('rotate-180');
       });
@@ -466,7 +469,7 @@ const navData = [
 
         tabBtns.forEach(b => {
           const isCurrent = b === btn;
-          b.classList.toggle('text-brand-orange', isCurrent);
+          b.classList.toggle('text-amber-200', isCurrent); // Mise à jour pour le violet
           const icon = b.querySelector('.chevron-icon');
           if(icon) icon.classList.toggle('rotate-180', isCurrent);
         });
