@@ -180,7 +180,7 @@ const navData = [
         title: "Prélèvements CHU Tivoli",
         shortTitle: "Prélèvements Tivoli",
         isSpecial: true,
-        link: "/nos-services/prelevements-tivoli"
+        link: "/centre-de-prelevements"
       }
     ]
   },
@@ -198,20 +198,20 @@ const navData = [
 ---
 <div id="menu-backdrop" class="fixed inset-0 bg-stone-900/60 backdrop-blur-sm z-30 opacity-0 pointer-events-none transition-opacity duration-300"></div>
 
-<!-- HEADER : Fond Violet de la marque -->
-<header class="sticky top-0 z-40 bg-brand-purple border-b border-brand-purple shadow-md">
+<!-- HEADER : Fond Bleu (#008EC4) et texte blanc -->
+<header class="sticky top-0 z-40 bg-[#008EC4] border-b border-white/15 shadow-md">
   
   <!-- TOP BAR : Fond Orange -->
-  <div class="bg-[#F37021] text-white text-xs py-2 px-4 border-b border-white/10">
+  <div class="bg-[#F37021] text-stone-950 font-semibold text-xs py-2 px-4 border-b border-stone-950/10">
     <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
       <div class="flex items-center gap-4 flex-wrap">
-        <span class="flex items-center gap-1.5 text-white">
-          <svg class="w-3.5 h-3.5 text-amber-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+        <span class="flex items-center gap-1.5 text-stone-950 font-semibold">
+          <svg class="w-3.5 h-3.5 text-stone-950" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
           Rue Joseph Wauters 191, Péronnes-lez-Binche
         </span>
       </div>
       <div class="flex items-center gap-4">
-        <a href="tel:0486261979" class="hover:text-amber-200 transition-colors font-medium text-white">0486 / 26.19.79</a>
+        <a href="tel:0486261979" class="hover:text-stone-800 hover:underline transition-colors font-semibold text-stone-950">0486 / 26.19.79</a>
       </div>
     </div>
   </div>
@@ -224,24 +224,23 @@ const navData = [
         alt="Logo Centre Thérapeutique Les Oranges" 
         width={96} 
         height={96} 
-        class="w-12 h-12 rounded-full object-cover border border-white/20 shadow-sm group-hover:scale-105 transition-transform duration-300 bg-white"
+        class="w-12 h-12 rounded-full object-cover border border-white/30 shadow-sm group-hover:scale-105 transition-transform duration-300 bg-white"
       />
       <div>
-        <!-- Textes passés en blanc pour contraster sur le fond violet -->
         <span class="font-['Lora',serif] text-xl font-bold tracking-tight text-white block leading-tight">Les Oranges</span>
-        <span class="text-[11px] uppercase tracking-wider font-semibold text-[#F37021] block mt-0.5">Centre Thérapeutique</span>
+        <span class="text-[11px] uppercase tracking-wider font-semibold text-white/95 block mt-0.5">Centre Thérapeutique</span>
       </div>
     </a>
 
-    <nav class="hidden lg:flex items-center gap-1">
+    <nav class="hidden lg:flex items-center gap-1" aria-label="Navigation principale">
       {navData.map(item => {
         if (item.type === "link") {
-          return <a href={item.link} class="px-3.5 py-2 text-sm font-medium text-white hover:text-amber-200 rounded-lg transition-colors">{item.label}</a>
+          return <a href={item.link} class="px-3.5 py-2 text-sm font-semibold text-white hover:bg-white/15 rounded-lg transition-colors">{item.label}</a>
         } else {
           return (
-            <button type="button" class="nav-tab-btn flex items-center gap-1.5 px-3.5 py-2 text-sm font-medium text-white hover:text-amber-200 rounded-lg transition-colors" data-target={item.id}>
+            <button type="button" class="nav-tab-btn flex items-center gap-1.5 px-3.5 py-2 text-sm font-semibold text-white hover:bg-white/15 rounded-lg transition-colors" data-target={item.id} aria-expanded="false" aria-controls={item.id}>
               <span>{item.label}</span>
-              <svg class="chevron-icon w-3.5 h-3.5 text-white/70 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+              <svg class="chevron-icon w-3.5 h-3.5 text-white/85 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
             </button>
           )
         }
@@ -249,14 +248,14 @@ const navData = [
     </nav>
 
     <div class="hidden sm:flex items-center gap-3">
-      <!-- Le bouton Prendre RDV reste en orange pour le Call-to-Action -->
-      <a href="/annuaire" class="inline-flex items-center px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-white bg-[#F37021] hover:bg-orange-600 rounded-full shadow-sm transition-all">Prendre RDV</a>
+      <!-- Bouton Prendre RDV : orange + texte sombre pour le contraste WCAG -->
+      <a href="/annuaire" class="inline-flex items-center px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-stone-950 bg-[#F37021] hover:bg-orange-500 rounded-full shadow-sm transition-all">Prendre RDV</a>
     </div>
 
-    <!-- Icône burger passée en blanc -->
-    <button id="mobile-toggle" type="button" class="lg:hidden p-2 rounded-lg text-white hover:bg-white/10" aria-label="Menu mobile">
-      <svg id="burger-icon" class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
-      <svg id="close-icon" class="hidden w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+    <!-- Icône burger en blanc -->
+    <button id="mobile-toggle" type="button" class="lg:hidden p-2 rounded-lg text-white hover:bg-white/15" aria-label="Menu mobile" aria-expanded="false" aria-controls="mobile-menu">
+      <svg id="burger-icon" class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+      <svg id="close-icon" class="hidden w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
     </button>
   </div>
 
@@ -302,7 +301,7 @@ const navData = [
                 <span class="text-[11px] uppercase font-bold tracking-widest text-stone-400 block mb-3">Pôles thérapeutiques</span>
                 {menuItem.poles.map((pole, index) => (
                   <button type="button" class={`pole-btn w-full text-left px-3.5 py-3 rounded-xl flex items-center justify-between transition-colors ${index === 0 ? 'active-pole bg-amber-100/50 text-amber-900 border border-amber-200/60 font-semibold' : 'text-stone-700 font-medium hover:bg-stone-100 border border-transparent'}`} data-pole={pole.id}>
-                    <span>{pole.title}</span><span class="text-xs opacity-60">→</span>
+                    <span>{pole.title}</span><span class="text-xs opacity-60" aria-hidden="true">→</span>
                   </button>
                 ))}
               </div>
@@ -377,9 +376,9 @@ const navData = [
         if (item.type === "mega-centre") {
           return (
             <div class="mobile-accordion">
-              <button class="mobile-accordion-btn flex items-center justify-between w-full px-4 py-3 text-lg font-bold text-stone-900 hover:bg-stone-100 rounded-xl">
+              <button type="button" class="mobile-accordion-btn flex items-center justify-between w-full px-4 py-3 text-lg font-bold text-stone-900 hover:bg-stone-100 rounded-xl" aria-expanded="false">
                 <span>{item.label}</span>
-                <svg class="w-5 h-5 text-stone-400 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                <svg class="w-5 h-5 text-stone-400 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
               </button>
               <div class="mobile-accordion-content hidden px-4 pb-3 space-y-1 bg-white rounded-xl mt-1 p-2 border border-stone-200">
                 {item.columns.map(col => (
@@ -395,9 +394,9 @@ const navData = [
         if (item.type === "mega-specialistes") {
           return (
             <div class="mobile-accordion">
-              <button class="mobile-accordion-btn flex items-center justify-between w-full px-4 py-3 text-lg font-bold text-stone-900 hover:bg-stone-100 rounded-xl">
+              <button type="button" class="mobile-accordion-btn flex items-center justify-between w-full px-4 py-3 text-lg font-bold text-stone-900 hover:bg-stone-100 rounded-xl" aria-expanded="false">
                 <span>{item.label}</span>
-                <svg class="w-5 h-5 text-stone-400 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                <svg class="w-5 h-5 text-stone-400 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
               </button>
               <div class="mobile-accordion-content hidden px-4 pb-3 space-y-4 bg-white rounded-xl mt-1 p-4 border border-stone-200">
                 {item.poles.map(pole => {
@@ -443,7 +442,8 @@ const navData = [
         backdrop.classList.remove('opacity-100', 'pointer-events-auto');
       }
       tabBtns.forEach(btn => {
-        btn.classList.remove('text-amber-200'); // Mise à jour pour le violet
+        btn.classList.remove('bg-white/20');
+        btn.setAttribute('aria-expanded', 'false');
         const icon = btn.querySelector('.chevron-icon');
         if(icon) icon.classList.remove('rotate-180');
       });
@@ -473,7 +473,8 @@ const navData = [
 
         tabBtns.forEach(b => {
           const isCurrent = b === btn;
-          b.classList.toggle('text-amber-200', isCurrent); // Mise à jour pour le violet
+          b.classList.toggle('bg-white/20', isCurrent);
+          b.setAttribute('aria-expanded', isCurrent ? 'true' : 'false');
           const icon = b.querySelector('.chevron-icon');
           if(icon) icon.classList.toggle('rotate-180', isCurrent);
         });
@@ -481,7 +482,19 @@ const navData = [
     });
 
     if(backdrop) backdrop.addEventListener('click', closeMegaMenu);
-    window.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeMegaMenu(); });
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeMegaMenu();
+        if (mobileToggle && mobileMenu && !mobileMenu.classList.contains('hidden')) {
+          mobileMenu.classList.add('hidden');
+          mobileToggle.setAttribute('aria-expanded', 'false');
+          if (burgerIcon && closeIcon) {
+            burgerIcon.classList.remove('hidden');
+            closeIcon.classList.add('hidden');
+          }
+        }
+      }
+    });
 
     // 2. BASCULE PÔLES DESKTOP
     const poleBtns = document.querySelectorAll('.pole-btn');
@@ -516,7 +529,8 @@ const navData = [
 
     if(mobileToggle && mobileMenu) {
       mobileToggle.addEventListener('click', () => {
-        mobileMenu.classList.toggle('hidden');
+        const isExpanded = !mobileMenu.classList.toggle('hidden');
+        mobileToggle.setAttribute('aria-expanded', String(isExpanded));
         if(burgerIcon && closeIcon) {
           burgerIcon.classList.toggle('hidden');
           closeIcon.classList.toggle('hidden');
@@ -530,7 +544,8 @@ const navData = [
         const content = btn.nextElementSibling;
         const icon = btn.querySelector('svg');
         if(content) {
-          content.classList.toggle('hidden');
+          const isExpanded = !content.classList.toggle('hidden');
+          btn.setAttribute('aria-expanded', String(isExpanded));
           if(icon) icon.classList.toggle('rotate-180');
         }
       });

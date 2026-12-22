@@ -60,7 +60,7 @@ const jobPostingJsonLd = {
   <!-- Injection du SEO caché pour Google Jobs -->
   <script type="application/ld+json" set:html={JSON.stringify(jobPostingJsonLd)} />
 
-  <main class="pt-24 pb-16 bg-gray-50 min-h-screen">
+  <div class="pt-24 pb-16 bg-gray-50 min-h-screen">
     <div class="container mx-auto px-4 max-w-4xl">
       
       <!-- En-tête de l'offre -->
@@ -85,7 +85,7 @@ const jobPostingJsonLd = {
         <!-- Gros bouton d'action primaire -->
         <div class="mt-8">
           <a href="mailto:info@centrelesoranges.be?subject=Candidature%20%3A%20{profession}" class="inline-flex items-center gap-2 bg-orange-500 text-white font-bold text-lg py-4 px-8 rounded-full hover:bg-orange-600 transition-colors shadow-lg hover:shadow-xl transform hover:-translate-y-1">
-            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
             Postuler par e-mail
           </a>
         </div>
@@ -109,5 +109,5 @@ const jobPostingJsonLd = {
       </div>
 
     </div>
-  </main>
+  </div>
 </Layout>

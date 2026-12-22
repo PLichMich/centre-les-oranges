@@ -1,0 +1,264 @@
+# Redirections 301 WordPress -> Astro pour Cloudflare Pages
+# Chaque ancienne URL est déclarée sans et avec slash final (/), car Cloudflare Pages
+# effectue une correspondance exacte sur le slash final dans _redirects.
+# Aucune page existante de dist/ n'est ciblée en source, évitant toute boucle ou chaîne.
+# Les 11 URLs d'actualités obsolètes (COVID-19, fête des mamans, allaitement, paginations,
+# catégorie générale, automne/fin d'année) sont volontairement omises pour répondre en 404.
+
+# ==============================================================================
+# 1. TABLEAU 2 — Pages générales & navigation (confirmées)
+# ==============================================================================
+/bienvenue-sur-le-site-internet-du-centre-therapeutique-les-oranges/contacter-les-gestionnaires-du-centre/annuaire /annuaire/ 301
+/bienvenue-sur-le-site-internet-du-centre-therapeutique-les-oranges/contacter-les-gestionnaires-du-centre/annuaire/ /annuaire/ 301
+/bienvenue-sur-le-site-internet-du-centre-therapeutique-les-oranges/contacter-les-gestionnaires-du-centre /contact/ 301
+/bienvenue-sur-le-site-internet-du-centre-therapeutique-les-oranges/contacter-les-gestionnaires-du-centre/ /contact/ 301
+/bienvenue-sur-le-site-internet-du-centre-therapeutique-les-oranges/venir-jusqua-nous /contact/ 301
+/bienvenue-sur-le-site-internet-du-centre-therapeutique-les-oranges/venir-jusqua-nous/ /contact/ 301
+/bienvenue-sur-le-site-internet-du-centre-therapeutique-les-oranges/le-centre-therapeutique-les-oranges / 301
+/bienvenue-sur-le-site-internet-du-centre-therapeutique-les-oranges/le-centre-therapeutique-les-oranges/ / 301
+/centre-de-prelevements-chu-tivoli /centre-de-prelevements/ 301
+/centre-de-prelevements-chu-tivoli/ /centre-de-prelevements/ 301
+/bureau-a-louer-pour-medecins-specialistes-personnel-de-sante-independants /envie-de-rejoindre-notre-equipe/ 301
+/bureau-a-louer-pour-medecins-specialistes-personnel-de-sante-independants/ /envie-de-rejoindre-notre-equipe/ 301
+
+# --- Services & ateliers déplacés / renommés ---
+/naturopathie /nos-services/naturopathie/ 301
+/naturopathie/ /nos-services/naturopathie/ 301
+/la-psychologie-legale /nos-services/psychologie-legale/ 301
+/la-psychologie-legale/ /nos-services/psychologie-legale/ 301
+/nos-services/psychologie/emdr-eye-movement-desensitization-and-reprocessing /nos-services/psychologie/emdr/ 301
+/nos-services/psychologie/emdr-eye-movement-desensitization-and-reprocessing/ /nos-services/psychologie/emdr/ 301
+/nos-services/ateliers-formations-a-venir /nos-services/ateliers/ateliers-formations-a-venir/ 301
+/nos-services/ateliers-formations-a-venir/ /nos-services/ateliers/ateliers-formations-a-venir/ 301
+/yoga /nos-services/ateliers/yoga/ 301
+/yoga/ /nos-services/ateliers/yoga/ 301
+/nos-services/kinesitherapeute/pilates /nos-services/ateliers/pilates/ 301
+/nos-services/kinesitherapeute/pilates/ /nos-services/ateliers/pilates/ 301
+/psychomotricite /nos-services/psychomotricite/ 301
+/psychomotricite/ /nos-services/psychomotricite/ 301
+/osteopathie /nos-services/osteopathie/ 301
+/osteopathie/ /nos-services/osteopathie/ 301
+/podologie /nos-services/podologie/ 301
+/podologie/ /nos-services/podologie/ 301
+/nos-services/neurologie /nos-services/psychologie/neuropsychologie/ 301
+/nos-services/neurologie/ /nos-services/psychologie/neuropsychologie/ 301
+
+# --- Offres d'emploi & collaborations ---
+/offre-de-collaboration-mediateurtrice-familiale /envie-de-rejoindre-notre-equipe/offre-de-collaboration-mediateurtrice-familiale/ 301
+/offre-de-collaboration-mediateurtrice-familiale/ /envie-de-rejoindre-notre-equipe/offre-de-collaboration-mediateurtrice-familiale/ 301
+/offre-demploi-logopede-independante /envie-de-rejoindre-notre-equipe/offre-demploi-logopede-independante/ 301
+/offre-demploi-logopede-independante/ /envie-de-rejoindre-notre-equipe/offre-demploi-logopede-independante/ 301
+/offre-demploi-kinesitherapeute-independant /envie-de-rejoindre-notre-equipe/offre-demploi-kinesitherapeute-independant/ 301
+/offre-demploi-kinesitherapeute-independant/ /envie-de-rejoindre-notre-equipe/offre-demploi-kinesitherapeute-independant/ 301
+
+# --- Praticiens actifs (anciennes URLs + chaînes 301 WordPress aplaties) ---
+/nos-services/psychomotricite/vandevoorde-elise-psychomotricienne /equipe/elise-vandevoorde/ 301
+/nos-services/psychomotricite/vandevoorde-elise-psychomotricienne/ /equipe/elise-vandevoorde/ 301
+/nos-services/psychomotricite/vandevoorde-elise /equipe/elise-vandevoorde/ 301
+/nos-services/psychomotricite/vandevoorde-elise/ /equipe/elise-vandevoorde/ 301
+/vandevoorde-elise /equipe/elise-vandevoorde/ 301
+/vandevoorde-elise/ /equipe/elise-vandevoorde/ 301
+/gearlyne-nunez-neuropsychologue-binche-centre-les-oranges /equipe/gearlyne-nunez/ 301
+/gearlyne-nunez-neuropsychologue-binche-centre-les-oranges/ /equipe/gearlyne-nunez/ 301
+/gearlyne-nunez-neuropsychologue-a-binche-centre-les-oranges /equipe/gearlyne-nunez/ 301
+/gearlyne-nunez-neuropsychologue-a-binche-centre-les-oranges/ /equipe/gearlyne-nunez/ 301
+/gearlyne-numez-neuropsychologue-binche-centre-les-oranges /equipe/gearlyne-nunez/ 301
+/gearlyne-numez-neuropsychologue-binche-centre-les-oranges/ /equipe/gearlyne-nunez/ 301
+/gearlyne-numez-neuropsychologue-a-binche-centre-les-oranges /equipe/gearlyne-nunez/ 301
+/gearlyne-numez-neuropsychologue-a-binche-centre-les-oranges/ /equipe/gearlyne-nunez/ 301
+/giovanna-trunfio-psychologue /equipe/giovanna-trunfio/ 301
+/giovanna-trunfio-psychologue/ /equipe/giovanna-trunfio/ 301
+/daniela-cisamolo-psychologue-therapeute-emdr-pdmy-coach-amoureux-sexologue /equipe/daniela-cisamolo/ 301
+/daniela-cisamolo-psychologue-therapeute-emdr-pdmy-coach-amoureux-sexologue/ /equipe/daniela-cisamolo/ 301
+/gwendoline-dhoop-juriste-et-mediatrice /equipe/gwendoline-dhoop/ 301
+/gwendoline-dhoop-juriste-et-mediatrice/ /equipe/gwendoline-dhoop/ 301
+/nos-services/sophrologie/malosto-cathy-sophrologue-et-massotherapeute /equipe/cathy-malosto/ 301
+/nos-services/sophrologie/malosto-cathy-sophrologue-et-massotherapeute/ /equipe/cathy-malosto/ 301
+/sophrologie/malosto-cathy-sophrologue-et-massotherapeute /equipe/cathy-malosto/ 301
+/sophrologie/malosto-cathy-sophrologue-et-massotherapeute/ /equipe/cathy-malosto/ 301
+/malosto-cathy-sophrologue-et-massotherapeute /equipe/cathy-malosto/ 301
+/malosto-cathy-sophrologue-et-massotherapeute/ /equipe/cathy-malosto/ 301
+/ergotherapeute-lydie-jugnon /equipe/lydie-jugnon/ 301
+/ergotherapeute-lydie-jugnon/ /equipe/lydie-jugnon/ 301
+/celine-vekeman-neuropsychologue-et-orthopedagogue-clinicienne /equipe/celine-vekeman/ 301
+/celine-vekeman-neuropsychologue-et-orthopedagogue-clinicienne/ /equipe/celine-vekeman/ 301
+/dr-alessia-dal-bo-medecin-hypnotherapeute-et-aromatherapeute /equipe/alessia-dal-bo/ 301
+/dr-alessia-dal-bo-medecin-hypnotherapeute-et-aromatherapeute/ /equipe/alessia-dal-bo/ 301
+/luana-bernunzo-psychologue-clinicienne-pour-enfants-et-adolescents /equipe/luana-bernunzo/ 301
+/luana-bernunzo-psychologue-clinicienne-pour-enfants-et-adolescents/ /equipe/luana-bernunzo/ 301
+/nos-services/psychologie/lhypnotherapie/holvoet-aurelie-psychologue-enfants-ados-adultes-familles /equipe/aurelie-holvoet/ 301
+/nos-services/psychologie/lhypnotherapie/holvoet-aurelie-psychologue-enfants-ados-adultes-familles/ /equipe/aurelie-holvoet/ 301
+/cynthia-viola-conseillere-conjugale-et-familiale /equipe/cynthia-viola/ 301
+/cynthia-viola-conseillere-conjugale-et-familiale/ /equipe/cynthia-viola/ 301
+/nos-services/podologie/podologie-gomree-adeline /equipe/adeline-gomree/ 301
+/nos-services/podologie/podologie-gomree-adeline/ /equipe/adeline-gomree/ 301
+/ludik-eva-psychologue-specialisee-en-pleine-conscience-hp-et-douleurs /equipe/eva-ludik/ 301
+/ludik-eva-psychologue-specialisee-en-pleine-conscience-hp-et-douleurs/ /equipe/eva-ludik/ 301
+/nos-services/psychologie/la-therapie-breve/valerie-desclez-psychologue-et-coach-en-developpement-personnel /equipe/valerie-desclez/ 301
+/nos-services/psychologie/la-therapie-breve/valerie-desclez-psychologue-et-coach-en-developpement-personnel/ /equipe/valerie-desclez/ 301
+/valerie-desclez-psychologue-et-coach-en-developpement-personnel /equipe/valerie-desclez/ 301
+/valerie-desclez-psychologue-et-coach-en-developpement-personnel/ /equipe/valerie-desclez/ 301
+/nos-services/psychologie/psychologie-cognitive-et-comportementale/mahieux-celine-psychologue-tcc /equipe/celine-mahieu/ 301
+/nos-services/psychologie/psychologie-cognitive-et-comportementale/mahieux-celine-psychologue-tcc/ /equipe/celine-mahieu/ 301
+/nos-services/psychologie/psychologie-cognitive-et-comportementale/therapie-cognitivo-comportementale-binche-plichart /equipe/michael-plichart/ 301
+/nos-services/psychologie/psychologie-cognitive-et-comportementale/therapie-cognitivo-comportementale-binche-plichart/ /equipe/michael-plichart/ 301
+/nos-services/psychologie/psychologie-cognitive-et-comportementale/plichart-michael-psychologue-tcc-pour-ados-adultes-et-couples /equipe/michael-plichart/ 301
+/nos-services/psychologie/psychologie-cognitive-et-comportementale/plichart-michael-psychologue-tcc-pour-ados-adultes-et-couples/ /equipe/michael-plichart/ 301
+/plichart-michael-psychologue-tcc-pour-ados-adultes-et-couples /equipe/michael-plichart/ 301
+/plichart-michael-psychologue-tcc-pour-ados-adultes-et-couples/ /equipe/michael-plichart/ 301
+/delbruyere-clementine-dieteticienne-nutritionniste /nos-services/dietetique/ 301
+/delbruyere-clementine-dieteticienne-nutritionniste/ /nos-services/dietetique/ 301
+/osteopathe-d-o /nos-services/osteopathie/ 301
+/osteopathe-d-o/ /nos-services/osteopathie/ 301
+/nos-services/emilie-ruaut-pedicure-medicale-massotherapeute /nos-services/pedicure-medicale/ 301
+/nos-services/emilie-ruaut-pedicure-medicale-massotherapeute/ /nos-services/pedicure-medicale/ 301
+
+# ==============================================================================
+# 2. TABLEAU 3A — Anciens praticiens (22 URLs validées)
+# ==============================================================================
+/nos-services/psychologie/la-therapie-breve/beublet-maxence-psychologue-clinicien-therapie-breve-orientee-solutions /nos-services/psychologie/la-therapie-breve/ 301
+/nos-services/psychologie/la-therapie-breve/beublet-maxence-psychologue-clinicien-therapie-breve-orientee-solutions/ /nos-services/psychologie/la-therapie-breve/ 301
+/nos-services/psychologie/neuropsychologie/wauthia-erika /nos-services/psychologie/neuropsychologie/ 301
+/nos-services/psychologie/neuropsychologie/wauthia-erika/ /nos-services/psychologie/neuropsychologie/ 301
+/nos-services/ergotherapie/ergotherapeute-olieslaeger-myriam /nos-services/ergotherapie/ 301
+/nos-services/ergotherapie/ergotherapeute-olieslaeger-myriam/ /nos-services/ergotherapie/ 301
+/nos-services/nutritionniste/dr-isabelle-janssens-medecin-nutritionniste /nos-services/dietetique/ 301
+/nos-services/nutritionniste/dr-isabelle-janssens-medecin-nutritionniste/ /nos-services/dietetique/ 301
+/nos-services/sexologie/medecin-nutritionniste /nos-services/dietetique/ 301
+/nos-services/sexologie/medecin-nutritionniste/ /nos-services/dietetique/ 301
+/stephanie-germeau-infirmiere-conseil-en-soins-esthetiques /massotherapie-massages-assis/ 301
+/stephanie-germeau-infirmiere-conseil-en-soins-esthetiques/ /massotherapie-massages-assis/ 301
+/nieddu-astrid-psychologue-legale /nos-services/psychologie-legale/ 301
+/nieddu-astrid-psychologue-legale/ /nos-services/psychologie-legale/ 301
+/castiaux-melina-psychologue-therapie-breve-et-hypnose /nos-services/psychologie/ 301
+/castiaux-melina-psychologue-therapie-breve-et-hypnose/ /nos-services/psychologie/ 301
+/nos-services/psychologie/virginie-caron-psychologue-specialisee-pour-enfants-et-adolescents /nos-services/psychologie/ 301
+/nos-services/psychologie/virginie-caron-psychologue-specialisee-pour-enfants-et-adolescents/ /nos-services/psychologie/ 301
+/de-novellis-valeria-osteopathe-generale-pediatrique-grossesse-et-post-partum /nos-services/osteopathie/ 301
+/de-novellis-valeria-osteopathe-generale-pediatrique-grossesse-et-post-partum/ /nos-services/osteopathie/ 301
+/nos-services/osteopathie/castelein-claire-osteopathe-generale-sportive-et-perinatale /nos-services/osteopathie/ 301
+/nos-services/osteopathie/castelein-claire-osteopathe-generale-sportive-et-perinatale/ /nos-services/osteopathie/ 301
+/emilie-druez-logopede /nos-services/logopedie/ 301
+/emilie-druez-logopede/ /nos-services/logopedie/ 301
+/nos-services/logopedie/lyse-pingaux-logopede-conventionnee /nos-services/logopedie/ 301
+/nos-services/logopedie/lyse-pingaux-logopede-conventionnee/ /nos-services/logopedie/ 301
+/nos-services/logopedie/mathys-viviane-logopede /nos-services/logopedie/ 301
+/nos-services/logopedie/mathys-viviane-logopede/ /nos-services/logopedie/ 301
+/nos-services/kinesitherapeute/gillet-claudia-kinesitherapeute /nos-services/kinesitherapeute/ 301
+/nos-services/kinesitherapeute/gillet-claudia-kinesitherapeute/ /nos-services/kinesitherapeute/ 301
+/nos-services/dietetique/dubrulle-lea-dieteticienne /nos-services/dietetique/ 301
+/nos-services/dietetique/dubrulle-lea-dieteticienne/ /nos-services/dietetique/ 301
+/nos-services/dietetique/gaelle-bulteel-dieteticienne /nos-services/dietetique/ 301
+/nos-services/dietetique/gaelle-bulteel-dieteticienne/ /nos-services/dietetique/ 301
+/pedicure-medicale-marie-helene-guillaume /nos-services/pedicure-medicale/ 301
+/pedicure-medicale-marie-helene-guillaume/ /nos-services/pedicure-medicale/ 301
+/nos-services/kinesiologie/cristina-di-meo-kinesiologue-instructrice-brain-gym /nos-services/brain-gym/ 301
+/nos-services/kinesiologie/cristina-di-meo-kinesiologue-instructrice-brain-gym/ /nos-services/brain-gym/ 301
+/nos-services/kinesiologie/lory-soni-kinesiologue-massages-chinois /nos-services/brain-gym/ 301
+/nos-services/kinesiologie/lory-soni-kinesiologue-massages-chinois/ /nos-services/brain-gym/ 301
+/nos-services/sage-femme-infirmiere/adele-chiengue-sage-femme /annuaire/ 301
+/nos-services/sage-femme-infirmiere/adele-chiengue-sage-femme/ /annuaire/ 301
+/tis-ludivine-assistante-sociale-et-coach-professionnelle /annuaire/ 301
+/tis-ludivine-assistante-sociale-et-coach-professionnelle/ /annuaire/ 301
+
+# ==============================================================================
+# 3. TABLEAU 3B — Anciens services (7 URLs validées)
+# ==============================================================================
+/nos-services/infirmiere /centre-de-prelevements/ 301
+/nos-services/infirmiere/ /centre-de-prelevements/ 301
+/nos-services/kinesiologie /nos-services/brain-gym/ 301
+/nos-services/kinesiologie/ /nos-services/brain-gym/ 301
+/nos-services/psychologie/therapie-systemique /nos-services/mediation-familiale/ 301
+/nos-services/psychologie/therapie-systemique/ /nos-services/mediation-familiale/ 301
+/nos-services/sage-femme-infirmiere /annuaire/ 301
+/nos-services/sage-femme-infirmiere/ /annuaire/ 301
+/nos-services/soins-infirmiers-esthetiques /massotherapie-massages-assis/ 301
+/nos-services/soins-infirmiers-esthetiques/ /massotherapie-massages-assis/ 301
+/ateliers-pour-enfants-avec-troubles-cognitifs-ou-moteurs /nos-services/ergotherapie/ 301
+/ateliers-pour-enfants-avec-troubles-cognitifs-ou-moteurs/ /nos-services/ergotherapie/ 301
+/bienvenue-sur-le-site-internet-du-centre-therapeutique-les-oranges/galerie-photo / 301
+/bienvenue-sur-le-site-internet-du-centre-therapeutique-les-oranges/galerie-photo/ / 301
+
+# ==============================================================================
+# 4. TABLEAU 3C — Articles, catégorie et auteur validés (9 URLs)
+# ==============================================================================
+/author/plichart /equipe/michael-plichart/ 301
+/author/plichart/ /equipe/michael-plichart/ 301
+/centre-de-prelevements-chu-tivoli-dans-notre-centre /centre-de-prelevements/ 301
+/centre-de-prelevements-chu-tivoli-dans-notre-centre/ /centre-de-prelevements/ 301
+/comprendre-le-stress-et-ses-obstacles-au-changement-avec-les-tcc /nos-services/psychologie/psychologie-cognitive-et-comportementale/ 301
+/comprendre-le-stress-et-ses-obstacles-au-changement-avec-les-tcc/ /nos-services/psychologie/psychologie-cognitive-et-comportementale/ 301
+/une-sophrologue-et-massotherapeute-a-rejoins-notre-equipe /equipe/cathy-malosto/ 301
+/une-sophrologue-et-massotherapeute-a-rejoins-notre-equipe/ /equipe/cathy-malosto/ 301
+/bonne-rentree-nos-nouveautes /nos-services/ateliers/ 301
+/bonne-rentree-nos-nouveautes/ /nos-services/ateliers/ 301
+/nos-nouveautes-pour-la-rentree /nos-services/ateliers/ 301
+/nos-nouveautes-pour-la-rentree/ /nos-services/ateliers/ 301
+/bientot-des-ateliers-au-centre /nos-services/ateliers/ 301
+/bientot-des-ateliers-au-centre/ /nos-services/ateliers/ 301
+/une-logopede-et-des-ateliers-massages-parents-enfants-et-pilates-pour-bien-debuter-cette-rentree /nos-services/ateliers/ 301
+/une-logopede-et-des-ateliers-massages-parents-enfants-et-pilates-pour-bien-debuter-cette-rentree/ /nos-services/ateliers/ 301
+/category/articles-interessants-du-centre-therapeutique-les-oranges/aide-a-la-parentalite /nos-services/psychologie/ 301
+/category/articles-interessants-du-centre-therapeutique-les-oranges/aide-a-la-parentalite/ /nos-services/psychologie/ 301
+
+# ==============================================================================
+# 5. Anciennes URLs orphelines récupérées depuis astro.config.mjs (26 URLs)
+# ==============================================================================
+/anne-mengeot /equipe/anne-mengeot/ 301
+/anne-mengeot/ /equipe/anne-mengeot/ 301
+/holvoet-aurelie /equipe/aurelie-holvoet/ 301
+/holvoet-aurelie/ /equipe/aurelie-holvoet/ 301
+/valerie-desclez /equipe/valerie-desclez/ 301
+/valerie-desclez/ /equipe/valerie-desclez/ 301
+/nos-services/podologie/gomree-adeline /equipe/adeline-gomree/ 301
+/nos-services/podologie/gomree-adeline/ /equipe/adeline-gomree/ 301
+/mahieux-celine-psychologue-tcc /equipe/celine-mahieu/ 301
+/mahieux-celine-psychologue-tcc/ /equipe/celine-mahieu/ 301
+/nos-services/psychologie/psychologie-cognitive-et-comportementale/mahieux-celine-psychologue-tcc-english-italian /equipe/celine-mahieu/ 301
+/nos-services/psychologie/psychologie-cognitive-et-comportementale/mahieux-celine-psychologue-tcc-english-italian/ /equipe/celine-mahieu/ 301
+/nos-services/psychologie/psychologie-cognitive-et-comportementale/psychologue-comportementaliste /nos-services/psychologie/psychologie-cognitive-et-comportementale/ 301
+/nos-services/psychologie/psychologie-cognitive-et-comportementale/psychologue-comportementaliste/ /nos-services/psychologie/psychologie-cognitive-et-comportementale/ 301
+/brain-gym /nos-services/brain-gym/ 301
+/brain-gym/ /nos-services/brain-gym/ 301
+/emdr-eye-movement-desensitization-and-reprocessing /nos-services/psychologie/emdr/ 301
+/emdr-eye-movement-desensitization-and-reprocessing/ /nos-services/psychologie/emdr/ 301
+/nos-services/emdr /nos-services/psychologie/emdr/ 301
+/nos-services/emdr/ /nos-services/psychologie/emdr/ 301
+/nos-services/lhypnotherapie /nos-services/psychologie/lhypnotherapie/ 301
+/nos-services/lhypnotherapie/ /nos-services/psychologie/lhypnotherapie/ 301
+/pilates /nos-services/ateliers/pilates/ 301
+/pilates/ /nos-services/ateliers/pilates/ 301
+/therapie-systemique /nos-services/mediation-familiale/ 301
+/therapie-systemique/ /nos-services/mediation-familiale/ 301
+/dubrulle-lea-dieteticienne /nos-services/dietetique/ 301
+/dubrulle-lea-dieteticienne/ /nos-services/dietetique/ 301
+/gaelle-bulteel /nos-services/dietetique/ 301
+/gaelle-bulteel/ /nos-services/dietetique/ 301
+/estievenart-melanie-kinesitherapeute /nos-services/kinesitherapeute/ 301
+/estievenart-melanie-kinesitherapeute/ /nos-services/kinesitherapeute/ 301
+/nos-services/kinesitherapeute/estievenart-melanie-kinesitherapeute /nos-services/kinesitherapeute/ 301
+/nos-services/kinesitherapeute/estievenart-melanie-kinesitherapeute/ /nos-services/kinesitherapeute/ 301
+/nos-services/kinesitherapeute/boudoufte-nabil-kinesitherapeute /nos-services/kinesitherapeute/ 301
+/nos-services/kinesitherapeute/boudoufte-nabil-kinesitherapeute/ /nos-services/kinesitherapeute/ 301
+/nos-services/kinesitherapeute/kinesitherapeute-peronnes-lez-binche /nos-services/kinesitherapeute/ 301
+/nos-services/kinesitherapeute/kinesitherapeute-peronnes-lez-binche/ /nos-services/kinesitherapeute/ 301
+/gillet-claudia-kinesitherapeute /nos-services/kinesitherapeute/ 301
+/gillet-claudia-kinesitherapeute/ /nos-services/kinesitherapeute/ 301
+/mathys-viviane-logopede /nos-services/logopedie/ 301
+/mathys-viviane-logopede/ /nos-services/logopedie/ 301
+/lory-soni-kinesiologue-massages-chinois /nos-services/brain-gym/ 301
+/lory-soni-kinesiologue-massages-chinois/ /nos-services/brain-gym/ 301
+/virginie-caron-psychologue-specialisee-pour-enfants-et-adolescents /nos-services/psychologie/ 301
+/virginie-caron-psychologue-specialisee-pour-enfants-et-adolescents/ /nos-services/psychologie/ 301
+/nouvelle-psychologue-specialisee-en-systemique-hypnose-et-emdr /nos-services/psychologie/ 301
+/nouvelle-psychologue-specialisee-en-systemique-hypnose-et-emdr/ /nos-services/psychologie/ 301
+/adele-chiengue-sage-femme /annuaire/ 301
+/adele-chiengue-sage-femme/ /annuaire/ 301
+/sage-femme-infirmiere /annuaire/ 301
+/sage-femme-infirmiere/ /annuaire/ 301
+
+# ==============================================================================
+# 6. Ancien brouillon interne Tivoli supprimé (1 URL)
+# ==============================================================================
+/nos-services/prelevements-tivoli /centre-de-prelevements/ 301
+/nos-services/prelevements-tivoli/ /centre-de-prelevements/ 301
